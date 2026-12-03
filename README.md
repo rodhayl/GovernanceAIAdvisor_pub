@@ -1,39 +1,40 @@
 # GovernanceAIAdvisor
 
-**Saber cuánto cuesta usar asistentes de código en un ticket y decidir qué hacer antes de que arranque la siguiente sesión.**
+[Read in English](README.en.md)
 
-Diseñé GovernanceAIAdvisor para equipos que usan **Claude Code y Codex** y quieren entender dónde se acumula el coste, no sólo cuánto marcó el total del mes. El proyecto relaciona la sesión con el ticket de la rama Git, lee el consumo observado en **Langfuse** y muestra qué parte no pudo atribuir. Después puedes comparar lo registrado con un presupuesto y decidir cuándo avisar o impedir un nuevo lanzamiento.
+**Atribuye el coste observado de asistentes de código al trabajo que lo generó y decide qué hacer antes de la siguiente sesión.**
 
-[Ver un ejemplo](#un-ticket-dos-presupuestos) · [Arrancar en local](#arrancar-en-local) · [Consultar el alcance](#qué-hace-y-qué-necesita)
+Diseñé GovernanceAIAdvisor para equipos que usan Claude Code y Codex y quieren responder tres preguntas: **¿cuánto gastamos en IA?, ¿qué entregamos a cambio?, ¿ampliamos, ajustamos o frenamos?** El lanzador intenta identificar el ticket de la rama Git. La aplicación lee la telemetría y el coste observado de Langfuse y muestra el gasto por ticket, proyecto y periodo con su cobertura. El ticket no identificado queda sin atribuir; si la fuente no se puede leer, no presenta cero como resultado.
 
-![El lanzador añade el ticket de la rama Git a la telemetría de Claude Code o Codex que registra Langfuse. El proyecto muestra coste observado y cobertura. Jira y Trello son conectores opcionales.](docs/media/atribucion.es.svg)
+[Ejemplo de decisión](#ejemplo-sintético-de-decisión) · [Arranque local](#arranque-local) · [Qué se validó](#qué-se-validó-y-qué-no)
 
-*Esquema de la implementación. No es una captura de una cuenta real.*
+## Ejemplo sintético de decisión
 
-## Un ticket, dos presupuestos
+Dos periodos de igual duración y capacidad, con mezcla de trabajo, criterios de aceptación y cobertura comparables. Los importes son ficticios.
 
-Imagina la rama **`feat/DEMO-42-exportar-resumen`**. El lanzador puede adjuntar **DEMO-42** a la sesión. En este **ejemplo ficticio**, el ticket lleva **18 USD de un presupuesto de 20 USD** y el proyecto **95 de 100 USD** en el mismo periodo. Son dos límites distintos: la aplicación evalúa los que correspondan, aunque una sesión por sí sola parezca tener margen.
+| | Base | Siguiente periodo |
+| --- | ---: | ---: |
+| Coste de IA observado | 1.000 € | 1.500 € (+50%) |
+| Tickets comparables aceptados | 100 | 120 (+20% de ritmo aproximado) |
+| Coste de IA observado por ticket | 10 € | 12,50 € (+25%) |
 
-![Ejemplo ficticio: ticket con 18 de 20 USD y proyecto con 95 de 100 USD. Una fuente no disponible no equivale a coste cero. La política actúa antes de iniciar la sesión.](docs/media/decision.es.svg)
+![Ejemplo ficticio de coste observado y recuento comparable de entregas.](docs/media/coste-productividad.es.svg)
 
-*Ilustración con ramas y cifras ficticias; no es una captura ni un presupuesto de cliente.*
+Aunque salen más entregas, aumenta el coste IA por unidad: `1,50 ÷ 1,20 = 1,25`. Si el ritmo se queda en 100 tickets, cuesta 15 € por entrega; si baja a 80 durante la adaptación, 18,75 €. Una mejora posterior sólo se acredita volviendo a medir. Revisa antes el valor entregado, tiempo de revisión, defectos, reaperturas, mezcla de trabajo y capacidad. No es una medición de coste total, ahorro, ROI ni efecto causal de la IA.
 
-Si no se identifica el ticket, los datos quedan **sin atribuir**. Si falta telemetría o no se puede leer su fuente, la vista no presenta ese fallo como cero gasto. Ambas distinciones importan antes de usar un total para decidir qué regla aplicar.
+## Qué conecta y qué no sustituye
 
-## Qué hace y qué necesita
+| Parte | Qué puedes esperar |
+| --- | --- |
+| **Consumo y cobertura** | Claude Code o Codex pasan por el lanzador compatible. Langfuse es la fuente de coste. La cobertura se calcula sobre las trazas observadas, no sobre todo el trabajo. No confundas ausencia de atribución, ausencia de precio y fallo de fuente. |
+| **Resultados opcionales** | Jira y Trello pueden aportar estados e historial cuando se configuran y mapean. El cruce por ticket permite comparar completados, tiempos, reaperturas y defectos vinculados con su cobertura. Un ticket «Done» no certifica por sí solo aceptación, valor o despliegue. |
+| **Política antes de arrancar** | Las reglas activadas pueden avisar, pedir confirmación, ajustar el modelo configurado o bloquear. No fijan un tope dentro de una sesión iniciada ni gobiernan otros lanzadores. |
 
-| Capacidad | Qué puedes esperar |
-|---|---|
-| **Atribución y cobertura** | Para sesiones iniciadas mediante el lanzador, extrae cuando puede la clave del ticket y añade el contexto a la telemetría. La vista usa datos de tu proyecto Langfuse. Sin configurar esa fuente no aparecen cifras de demostración como si fueran gasto. |
-| **Presupuestos y decisión** | Compara el gasto registrado con reglas de presupuesto y aplica la política configurada antes de iniciar la sesión. Puede avisar o bloquear según la regla. No pone un límite a una sesión que ya está en marcha ni controla sesiones fuera del lanzador. |
-| **Panel y configuración** | Puedes instalar y abrir la interfaz en local sin cuenta externa. El servidor administrativo local requiere su propia contraseña. Las preferencias de operación se guardan desde **Configuration**; las variables de entorno prevalecen y la interfaz las muestra como fijas. |
-| **Jira y Trello** | Adaptadores opcionales para llevar información al gestor de tickets. No son la fuente del coste. Las actualizaciones requieren configurar el conector, aportar tus propias credenciales y solicitar una sincronización con escritura. |
+No uses el panel como factura. Para valorar el resultado de negocio hacen falta el criterio de aceptación del equipo, sus datos de calidad y capacidad y los costes fuera de la telemetría.
 
-El gasto registrado sirve para explicar y revisar decisiones. **No sustituye una factura.** No se publican datos de clientes, políticas internas ni cifras de ahorro.
+## Arranque local
 
-## Arrancar en local
-
-**Requisitos comprobados:** Linux, Python 3.11 o superior, Bash y Git. No necesitas Docker, un registro privado de paquetes ni credenciales de Langfuse, Jira o Trello para abrir y configurar la instalación local. Desde la raíz de tu copia autorizada:
+Requisitos: Linux, Python 3.11 o superior, Bash y Git. No hacen falta Docker ni credenciales de servicios externos para abrir y configurar la instalación local. Desde la raíz de tu copia autorizada:
 
 ```bash
 bash installers/linux/install.sh install --component ui --component server --no-service --no-start
@@ -43,7 +44,7 @@ export GOVAI_ADMIN_PASSWORD
 govai server serve
 ```
 
-El servidor escucha en **`http://127.0.0.1:4490`**. En el primer inicio crea `admin@local` con la contraseña que introdujiste. Inicia sesión y usa **Configuration** para revisar la configuración inicial.
+El servidor escucha en `127.0.0.1:4490`. En el primer inicio crea `admin@local` con esa contraseña. Inicia sesión y usa **Configuration**; las variables de entorno prevalecen y sus valores fijos se indican en la interfaz.
 
 En otra terminal, inicia el panel local:
 
@@ -52,24 +53,17 @@ export PATH="$HOME/.local/bin:$PATH"
 govai ui serve
 ```
 
-Abre **`http://127.0.0.1:4390`**. Antes de configurar Langfuse, la vista de costes debe aparecer como no disponible. Es una forma de comprobar que funciona el arranque sin confundir la falta de datos con una cifra de gasto.
+El panel local abre en `127.0.0.1:4390`. Sin configurar Langfuse, las cifras de coste se muestran como no disponibles. Conecta tu proyecto de Langfuse sólo si necesitas lectura de costes; configura Jira/Trello sólo si necesitas sus datos. Conserva credenciales en tu perfil privado. Para activar un agente compatible, revisa los cambios de perfil del instalador antes de usar `--component agent --client codex` o `--client claude`. Para cualquier actualización en un gestor de tickets, revisa primero `govai sync --dry-run` una vez configurado el conector.
 
-### Conectar tus servicios sólo si los necesitas
-
-- **Langfuse:** configura tu propio proyecto para alimentar las vistas de costes. Guarda las claves en tu perfil privado, nunca en el repositorio. Los archivos de [ejemplo](examples/) son sintéticos y no contienen credenciales válidas.
-- **Agente:** si quieres probar el lanzador con tu instalación de Codex o Claude Code, puedes seleccionar el componente `agent` del instalador con `--client codex` o `--client claude`. Revisa los cambios propuestos en el perfil de la CLI antes de activarlos.
-- **Jira/Trello:** configura únicamente el conector que quieras usar. Con el conector ya preparado, revisa qué cambios propondría mediante `govai sync --dry-run` antes de solicitar una actualización real. La prueba local anterior no escribe en ninguna de esas plataformas.
-
-El runtime se instala fuera de la copia del repositorio. Para diagnosticar esa instalación, el proyecto incluye `govai doctor --json`. Para retirar los componentes locales conservando la configuración del usuario por defecto:
+Diagnóstico: `govai doctor --json`. Para retirar los componentes locales y conservar la configuración por defecto:
 
 ```bash
 bash installers/linux/uninstall.sh --component ui --component server --no-service
 ```
 
-## Validación técnica y límites
+## Qué se validó y qué no
 
-La validación comunicada de esta versión corresponde a **Linux** con datos de prueba. La presencia de adaptadores para otros sistemas no acredita que se hayan probado en esa versión. La atribución, los presupuestos y las reglas de lanzamiento no establecen ahorro medido, conciliación con facturas ni adopción en producción.
+La validación comunicada corresponde a Linux aislado y datos sintéticos. No acredita uso con SaaS real, ahorros, conciliación con facturas ni adopción en producción. La presencia de otros adaptadores no acredita ensayos en esos sistemas. El [piloto TLS separado](docs/PQC_PILOT.md) no acredita protección poscuántica de certificados, almacenamiento, SaaS o producción; el último salto a la aplicación quedó en HTTP de loopback.
 
-Hay además un [piloto TLS separado](docs/PQC_PILOT.md), realizado en Linux aislado con Nginx y OpenSSL. El modo estricto negoció **TLS 1.3 con X25519MLKEM768** en los dos tramos TLS probados, rechazó la negociación clásica en modo estricto y permitió verificar la vuelta a X25519. El tramo final hacia la aplicación siguió siendo HTTP en loopback. El piloto no acredita seguridad poscuántica de los certificados RSA temporales, los datos almacenados, las conexiones SaaS ni un entorno de producción.
+[Seguridad](SECURITY.md) · [Ejemplos sintéticos](examples/) · [Licencia MIT](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.md)
 
-[Seguridad](SECURITY.md) · [Ejemplos sintéticos](examples/) · [Piloto TLS y reproducción](docs/PQC_PILOT.md) · [Licencia MIT](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.md)

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="680" height="866" viewBox="0 0 680 866" role="img" aria-labelledby="titre descr"><title id="titre">More output, higher cost</title><desc id="descr">Synthetic example with a positive baseline. Observed AI cost rises 50%, from €1,000 to €1,500. Approximate throughput rises 20%, from 100 to 120 comparable accepted tickets at equivalent capacity. Observed AI cost per ticket rises 25%, from €10 to €12.50. This is not total cost, ROI, or causal evidence.</desc>
+<rect x="0" y="0" width="680" height="866" rx="0" fill="#F1F5F7"/>
+<rect x="24" y="22" width="632" height="162" rx="24" fill="#122E3D"/>
+<rect x="43" y="39" width="592" height="32" rx="8" fill="#FFF0D6"/>
+<text x="54" y="62" fill="#81480C" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">SYNTHETIC EXAMPLE</text>
+<text x="43" y="123" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">More output, higher cost</text>
+<text x="43" y="158" fill="#D6E8EE" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start">Recorded cost, throughput, and cost per ticket.</text>
+<text x="146" y="229" fill="#405769" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Before</text>
+<text x="340" y="229" fill="#405769" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">After</text>
+<text x="533" y="229" fill="#405769" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Change</text>
+<rect x="37" y="248" width="606" height="103" rx="16" fill="#FFFFFF" stroke="#CBD9E0" stroke-width="2"/>
+<text x="52" y="282" fill="#173247" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start">Observed AI cost</text>
+<text x="146" y="327" fill="#122E3D" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="700" text-anchor="middle">€1,000</text>
+<text x="340" y="327" fill="#122E3D" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="700" text-anchor="middle">€1,500</text>
+<rect x="453" y="293" width="160" height="43" rx="10" fill="#FFF0D6"/>
+<text x="533" y="324" fill="#81480C" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">+50%</text>
+<rect x="37" y="367" width="606" height="103" rx="16" fill="#FFFFFF" stroke="#CBD9E0" stroke-width="2"/>
+<text x="52" y="401" fill="#173247" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start">Accepted tickets</text>
+<text x="146" y="446" fill="#122E3D" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="700" text-anchor="middle">100</text>
+<text x="340" y="446" fill="#122E3D" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="700" text-anchor="middle">120</text>
+<rect x="453" y="412" width="160" height="43" rx="10" fill="#E4F5F0"/>
+<text x="533" y="443" fill="#126E65" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">+20%</text>
+<rect x="37" y="486" width="606" height="103" rx="16" fill="#FFFFFF" stroke="#CBD9E0" stroke-width="2"/>
+<text x="52" y="520" fill="#173247" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start">Observed AI cost per ticket</text>
+<text x="146" y="565" fill="#122E3D" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="700" text-anchor="middle">€10.00</text>
+<text x="340" y="565" fill="#122E3D" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="700" text-anchor="middle">€12.50</text>
+<rect x="453" y="531" width="160" height="43" rx="10" fill="#FFF0D6"/>
+<text x="533" y="562" fill="#81480C" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">+25%</text>
+<rect x="37" y="609" width="606" height="139" rx="18" fill="#E4F5F0"/>
+<text x="55" y="641" fill="#126E65" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">MEASURE THROUGHPUT IN CONTEXT</text>
+<text x="55" y="669" fill="#405769" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">Use comparable periods, equivalent capacity,</text>
+<text x="55" y="697" fill="#405769" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">and tickets with comparable scope and</text>
+<text x="55" y="725" fill="#405769" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">acceptance criteria. Throughput is a proxy.</text>
+<rect x="37" y="765" width="606" height="76" rx="14" fill="#FFF0D6"/>
+<text x="55" y="795" fill="#81480C" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">NOT TOTAL COST OR ROI</text>
+<text x="55" y="824" fill="#405769" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">It also does not prove AI caused the change.</text>
+</svg>
