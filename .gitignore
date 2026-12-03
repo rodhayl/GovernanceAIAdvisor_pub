@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+env
+.env
+.env.*
+keys/
+*.key
+*.pem
+*.db
+*.db-*
+dist/
+build/
+*.egg-info/

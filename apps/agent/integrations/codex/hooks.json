@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "govai hook session-start",
+            "timeout": 10,
+            "statusMessage": "Resolviendo ticket desde la rama…"
+          }
+        ]
+      }
+    ]
+  }
+}
+

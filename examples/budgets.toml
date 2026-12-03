@@ -1,0 +1,18 @@
+[meta]
+schema = 2
+currency = "USD"
+timezone = "UTC"
+
+[[rules]]
+id = "synthetic-organization-monthly"
+scope = "organization"
+match = "*"
+period = "monthly"
+limit = 100.0
+
+[[rules]]
+id = "synthetic-project-monthly"
+scope = "project"
+match = "DEMO"
+period = "monthly"
+limit = 25.0

@@ -1,0 +1,1 @@
+"""Vendored, offline web assets."""

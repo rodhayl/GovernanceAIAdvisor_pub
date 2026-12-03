@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "governance-ai-advisor"
+version = "1.1.0.dev0"
+description = "Cost governance for Claude Code and Codex, backed by Langfuse"
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["tzdata>=2024.1"]
+
+[tool.ruff.lint]
+
+[tool.ruff.lint.per-file-ignores]
+# These compatibility/test entrypoints intentionally bootstrap imports after
+# selecting runtime paths; compact one-line assertions remain isolated to tests.
+"apps/local_ui/main.py" = ["E402"]
+"src/governance_ai/reporting/*.py" = ["E402"]
+"tests/*.py" = ["E402", "E701", "E702"]
+
+[project.scripts]
+govai = "governance_ai.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["governance_ai*"]
+
+[tool.setuptools.package-data]
+"governance_ai.web.assets" = ["*.css", "*.js", "*.txt"]
