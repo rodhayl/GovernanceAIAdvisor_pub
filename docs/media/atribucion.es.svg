@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="es" viewBox="0 0 680 1020" width="680" height="1020" role="img" aria-labelledby="tit des">
+<title id="tit">Del trabajo al coste atribuido</title><desc id="des">Claude Code o Codex generan telemetría que registra Langfuse. Un identificador sintético extraído de la rama conecta el dato con ticket y proyecto. El coste observado se muestra junto a su cobertura. Jira y Trello son conectores opcionales fuera del cálculo.</desc>
+<rect x="0" y="0" width="680" height="1020" rx="0" fill="#F5F7F9"/>
+<rect x="24" y="23" width="632" height="190" rx="22" fill="#142B3A"/>
+<rect x="43" y="39" width="330" height="34" rx="7" fill="#FFF0D4"/>
+<text x="54" y="63" fill="#8A4B0B" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start">GOBERNANZA DE COSTES</text>
+<text x="47" y="113" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="39" font-weight="700" text-anchor="start">Del trabajo al coste</text>
+<text x="47" y="158" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="39" font-weight="700" text-anchor="start">atribuido</text>
+<text x="47" y="188" fill="#D6E4ED" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start">Ejemplo conceptual · sin datos reales</text>
+<text x="625" y="63" fill="#D6E4ED" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="end">GovernanceAIAdvisor</text>
+<rect x="36" y="238" width="608" height="132" rx="17" fill="#FFFFFF" stroke="#CCD7E0" stroke-width="2"/>
+<rect x="53" y="254" width="57" height="38" rx="9" fill="#FAF7ED"/>
+<text x="81.5" y="281" fill="#8A4B0B" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">01</text>
+<text x="127" y="285" fill="#142B3A" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start">Trabajo de desarrollo</text>
+<text x="127" y="322" fill="#405362" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start">Claude Code o Codex generan</text>
+<text x="127" y="353" fill="#405362" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start">telemetría del trabajo.</text>
+<polyline points="340,374 340,393" fill="none" stroke="#507080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="332,385 340,393 348,385" fill="none" stroke="#507080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="398" width="608" height="132" rx="17" fill="#FFFFFF" stroke="#CCD7E0" stroke-width="2"/>
+<rect x="53" y="414" width="57" height="38" rx="9" fill="#FAF7ED"/>
+<text x="81.5" y="441" fill="#8A4B0B" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">02</text>
+<text x="127" y="445" fill="#142B3A" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start">Ticket de la rama</text>
+<text x="127" y="482" fill="#405362" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start">La rama de ejemplo aporta un ID</text>
+<text x="127" y="513" fill="#405362" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start">sintético para atribuir el trabajo.</text>
+<polyline points="340,534 340,553" fill="none" stroke="#507080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="332,545 340,553 348,545" fill="none" stroke="#507080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="558" width="608" height="132" rx="17" fill="#FFFFFF" stroke="#CCD7E0" stroke-width="2"/>
+<rect x="53" y="574" width="57" height="38" rx="9" fill="#FAF7ED"/>
+<text x="81.5" y="601" fill="#8A4B0B" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">03</text>
+<text x="127" y="605" fill="#142B3A" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start">Telemetría en Langfuse</text>
+<text x="127" y="642" fill="#405362" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start">La fuente aporta los datos que</text>
+<text x="127" y="673" fill="#405362" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start">el panel ha podido leer.</text>
+<polyline points="340,694 340,713" fill="none" stroke="#507080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="332,705 340,713 348,705" fill="none" stroke="#507080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="718" width="608" height="132" rx="17" fill="#FFF0D4" stroke="#CCD7E0" stroke-width="2"/>
+<rect x="53" y="734" width="57" height="38" rx="9" fill="#FFD692"/>
+<text x="81.5" y="761" fill="#8A4B0B" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">04</text>
+<text x="127" y="765" fill="#142B3A" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start">Atribución y cobertura</text>
+<text x="127" y="802" fill="#405362" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start">Coste observado por ticket y proyecto.</text>
+<text x="127" y="833" fill="#405362" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start">La cobertura también se indica.</text>
+<rect x="36" y="884" width="608" height="109" rx="17" fill="#E5F4F1"/>
+<text x="56" y="924" fill="#116967" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start">Jira y Trello: conectores opcionales.</text>
+<text x="56" y="959" fill="#116967" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start">No son la fuente del cálculo de coste.</text>
+</svg>
